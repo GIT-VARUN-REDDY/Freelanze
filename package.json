@@ -1,0 +1,16 @@
+{
+  "name": "freelanze",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Freelanze freelance marketplace: zero-dependency Node server with SQLite and a vanilla JS front end.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "node --watch --env-file-if-exists=.env server/index.js",
+    "seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "backup": "node --env-file-if-exists=.env scripts/backup.js",
+    "check": "node scripts/check.js",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\""
+  }
+}

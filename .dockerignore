@@ -1,0 +1,10 @@
+.git
+.github
+.env
+.env.*
+node_modules
+data
+test
+docs
+PROGRESS.md
+*.log

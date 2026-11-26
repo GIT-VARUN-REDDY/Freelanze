@@ -1,0 +1,869 @@
+<title>Freelanze</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky top bar, hash-routed views inside a 1180px container, hero with live search and an escrow card, marketplace cards below. */
+:root{
+  --bg:#F4F6FB; --surface:#FFFFFF; --surface2:#EDF0F8; --ink:#0D1530; --muted:#59627D; --line:#DDE2EF;
+  --accent:#2750F5; --accent-ink:#FFFFFF; --accent-soft:#E4EAFF; --warm:#E8780C;
+  --good:#0A8F51; --good-soft:#DDF5E8; --warn-soft:#FDEBD4; --danger:#D6334A;
+  --shadow:0 1px 2px rgba(13,21,48,.06),0 10px 28px rgba(13,21,48,.07);
+  --hero1:#E3E9FF; --hero2:#F4F6FB; --overlay:rgba(8,12,28,.55);
+  --f-display:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A0F1F; --surface:#111831; --surface2:#18203E; --ink:#E9EDF9; --muted:#9AA4C2; --line:#232C4D;
+    --accent:#6F8BFF; --accent-ink:#0A0F1F; --accent-soft:#1B2650; --warm:#FFA64D;
+    --good:#35D08A; --good-soft:#113024; --warn-soft:#3A2810; --danger:#FF6B80;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+    --hero1:#141D42; --hero2:#0A0F1F; --overlay:rgba(0,0,0,.65); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A0F1F; --surface:#111831; --surface2:#18203E; --ink:#E9EDF9; --muted:#9AA4C2; --line:#232C4D;
+  --accent:#6F8BFF; --accent-ink:#0A0F1F; --accent-soft:#1B2650; --warm:#FFA64D;
+  --good:#35D08A; --good-soft:#113024; --warn-soft:#3A2810; --danger:#FF6B80;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+  --hero1:#141D42; --hero2:#0A0F1F; --overlay:rgba(0,0,0,.65); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
+h1,h2,h3,h4{font-family:var(--f-display);letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:1px solid var(--line);
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;background:none;border:0;padding:0}
+.logo svg{width:36px;height:36px}
+.logo b{font-family:var(--f-display);font-size:21px;font-weight:700;letter-spacing:-.03em}
+.logo b span{color:var(--accent)}
+.nav{display:flex;gap:2px;margin-left:10px}
+.nav button{background:none;border:0;padding:8px 12px;border-radius:8px;color:var(--muted);font-weight:500;cursor:pointer}
+.nav button:hover{color:var(--ink);background:var(--surface2)}
+.nav button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+.spacer{flex:1}
+.iconbtn{position:relative;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;font-size:18px}
+.iconbtn:hover{background:var(--surface2)}
+.dot{position:absolute;top:6px;right:6px;min-width:16px;height:16px;border-radius:8px;background:var(--warm);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;padding:0 4px}
+.menu-btn{display:none}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;color:#fff;flex:none;font-family:var(--f-display)}
+.pop{position:absolute;right:0;top:46px;width:320px;max-width:calc(100vw - 32px);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;z-index:70}
+.pop h4{font-size:13px;padding:8px 10px;color:var(--muted)}
+.pop .n{display:flex;gap:10px;padding:10px;border-radius:10px;font-size:13px}
+.pop .n:hover{background:var(--surface2)}
+.pop .n i{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:6px;flex:none}
+.pop .n.read i{background:var(--line)}
+.relpos{position:relative}
+
+/* buttons, chips, forms */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:10px 16px;font-weight:600;border:1px solid var(--line);background:var(--surface);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.warm{background:var(--warm);border-color:var(--warm);color:#fff}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn.lg{padding:13px 22px;font-size:16px}
+.btn.ghost{border-color:transparent;background:transparent}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--surface2);color:var(--muted);font-size:12px;font-weight:500;border:0}
+.chip.accent{background:var(--accent-soft);color:var(--accent)}
+.chip.good{background:var(--good-soft);color:var(--good)}
+.chip.warn{background:var(--warn-soft);color:var(--warm)}
+.chip button{background:none;border:0;cursor:pointer;padding:0;display:grid;place-items:center}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--muted)}
+.in,select.in,textarea.in{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-width:0}
+textarea.in{resize:vertical;min-height:110px}
+.in:focus{border-color:var(--accent)}
+input[type=range]{accent-color:var(--accent);width:100%}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.muted{color:var(--muted)}
+.sm{font-size:13px}
+
+/* views */
+main{padding-block:28px 56px}
+.view>.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.view>.head h2{font-size:clamp(26px,4vw,36px)}
+.view>.head p{margin-top:6px;color:var(--muted);max-width:60ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.card.pad0{padding:0}
+.section{margin-top:56px}
+.section>.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.section>.sh h3{font-size:clamp(22px,3vw,28px)}
+
+/* hero */
+.hero{margin:-28px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding:56px max(16px,env(safe-area-inset-left,0px)) 64px;
+  background:radial-gradient(900px 420px at 85% 0%,var(--hero1),transparent 70%),var(--hero2)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{margin-top:18px;font-size:18px;color:var(--muted);max-width:52ch}
+.search{margin-top:28px;display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow);max-width:600px}
+.search .in{border:0;background:transparent;padding:10px 12px}
+.search .in:focus{outline:none}
+.pop-tags{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.pop-tags button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:13px}
+.pop-tags button:hover{border-color:var(--accent);color:var(--accent)}
+.escrow{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:grid;gap:16px}
+.escrow .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.escrow h4{font-size:17px}
+.ms{display:grid;gap:10px}
+.ms div{display:flex;align-items:center;gap:10px;font-size:14px}
+.ms .ck{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--surface2);color:var(--muted);flex:none}
+.ms .ck.done{background:var(--good);color:#fff}
+.ms .ck.now{background:var(--accent);color:var(--accent-ink)}
+.ms .amt{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--good);border-radius:99px}
+.statrow{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
+.statrow b{display:block;font-family:var(--f-display);font-size:26px;font-variant-numeric:tabular-nums}
+.statrow span{font-size:13px;color:var(--muted)}
+
+.cat{display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .15s,transform .15s}
+.cat:hover{border-color:var(--accent);transform:translateY(-2px)}
+.cat .ico{width:42px;height:42px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:20px}
+.cat b{font-family:var(--f-display);font-size:16px}
+.cat span{font-size:13px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{padding:20px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.step .ico{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:18px;margin-bottom:14px}
+.step h4{font-size:16px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--muted)}
+.band{margin:56px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding:48px max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-block:1px solid var(--line)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:34px}
+.cta h3{font-size:clamp(22px,3vw,30px)}
+.cta .btn{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--accent)}
+
+/* listing */
+.layout{display:grid;grid-template-columns:268px minmax(0,1fr);gap:24px;align-items:start}
+.filters{position:sticky;top:calc(env(safe-area-inset-top,0px) + 82px);display:grid;gap:16px}
+.filters h4{font-size:15px}
+.list{display:grid;gap:14px}
+.proj{display:grid;gap:12px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;cursor:pointer;transition:border-color .15s,box-shadow .15s;min-width:0}
+.proj:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.proj .t{display:flex;justify-content:space-between;gap:14px}
+.proj h3{font-size:18px;overflow-wrap:anywhere}
+.proj p{color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{text-align:right;flex:none}
+.price b{font-family:var(--f-display);font-size:18px;display:block;font-variant-numeric:tabular-nums}
+.price span{font-size:12px;color:var(--muted)}
+.meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.skills{display:flex;gap:6px;flex-wrap:wrap}
+.heart{background:none;border:0;cursor:pointer;color:var(--muted);font-size:19px;padding:2px;display:grid}
+.heart.on{color:var(--danger)}
+.heart.on svg{fill:currentColor}
+.fl{display:grid;gap:14px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;min-width:0}
+.fl .h{display:flex;gap:14px;align-items:center}
+.fl .h .avatar{width:56px;height:56px;font-size:18px;position:relative}
+.fl .on{position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:var(--good);border:2px solid var(--surface)}
+.fl h3{font-size:17px}
+.fl .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 0;border-block:1px solid var(--line);text-align:center}
+.fl .stats b{display:block;font-family:var(--f-display);font-size:15px;font-variant-numeric:tabular-nums}
+.fl .stats span{font-size:12px;color:var(--muted)}
+.stars{color:var(--warm);display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:13px}
+.stars svg{fill:currentColor}
+.contest{display:grid;gap:12px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.prize{font-family:var(--f-display);font-size:26px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;cursor:pointer;font-weight:500;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.empty{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+
+/* post */
+.postgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:start}
+form.stack{display:grid;gap:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:9px 16px;cursor:pointer;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.tagbox{display:flex;gap:6px;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tagbox input{border:0;background:transparent;flex:1;min-width:120px;padding:4px}
+.tagbox input:focus{outline:none}
+.previewcard{position:sticky;top:calc(env(safe-area-inset-top,0px) + 82px)}
+
+/* dashboard */
+.stat{display:grid;gap:6px}
+.stat span{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.stat b{font-family:var(--f-display);font-size:26px;font-variant-numeric:tabular-nums}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:11px;font-family:var(--f-body)}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .bar{fill:var(--accent);opacity:.32}
+.chart .bar.cur{opacity:1}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:13px}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.contract{display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px}
+.contract+.contract{margin-top:12px}
+.contract .ct{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.mrow{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
+.mrow .nm{flex:1;min-width:120px}
+
+/* messages */
+.chat{display:grid;grid-template-columns:300px minmax(0,1fr);height:600px;overflow:hidden}
+.threads{border-right:1px solid var(--line);overflow-y:auto}
+.thread{display:flex;gap:12px;padding:14px 16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;align-items:center}
+.thread:hover{background:var(--surface2)}
+.thread[aria-current="true"]{background:var(--accent-soft)}
+.thread b{display:block;font-size:14px}
+.thread span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.pane{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0}
+.pane .ph{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.msgs{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:75%;padding:10px 14px;border-radius:14px;background:var(--surface2);font-size:14px;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--accent);color:var(--accent-ink)}
+.m small{display:block;opacity:.7;font-size:11px;margin-top:3px}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+
+/* pricing */
+.plan{display:grid;gap:16px;align-content:start;position:relative}
+.plan.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.plan .p{font-family:var(--f-display);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14px}
+.plan li{display:flex;gap:9px;align-items:flex-start}
+.plan li svg{color:var(--good);margin-top:4px}
+.badge{position:absolute;top:-11px;left:20px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:600;padding:3px 10px;border-radius:99px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600;font-family:var(--f-display)}
+.faq p{margin-top:8px;color:var(--muted);font-size:14px}
+
+/* modal, toast, footer */
+.modal{position:fixed;inset:0;z-index:100;background:var(--overlay);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);width:100%;max-width:640px;max-height:calc(100vh - 32px);overflow-y:auto;padding:26px;position:relative}
+.sheet.narrow{max-width:440px}
+.sheet .x{position:absolute;right:14px;top:14px}
+.sheet h3{font-size:22px;padding-right:40px}
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:200;display:grid;gap:8px;width:max-content;max-width:calc(100vw - 32px)}
+.toast{background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:14px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center}
+footer{background:var(--surface);border-top:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:44px max(16px,env(safe-area-inset-left,0px)) calc(28px + env(safe-area-inset-bottom,0px))}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+.fgrid h4{font-size:14px;margin-bottom:12px}
+.fgrid button.l{display:block;background:none;border:0;padding:4px 0;color:var(--muted);cursor:pointer;font-size:14px;text-align:left}
+.fgrid button.l:hover{color:var(--accent)}
+.legal{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.drawer{display:none}
+
+@media (max-width:980px){
+  .hero .wrap,.postgrid,.dgrid{grid-template-columns:minmax(0,1fr)}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .filters,.previewcard{position:static}
+  .grid4,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{display:none}
+  .menu-btn{display:grid}
+  .drawer.open{display:grid;gap:4px;padding:10px 0 14px;border-top:1px solid var(--line)}
+  .drawer button{background:none;border:0;text-align:left;padding:11px 8px;border-radius:8px;font-weight:500;cursor:pointer}
+  .drawer button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+  .bar .signin{display:none}
+}
+@media (max-width:640px){
+  .grid2,.grid3,.grid4,.steps{grid-template-columns:minmax(0,1fr)}
+  .chat{grid-template-columns:minmax(0,1fr);height:auto}
+  .threads{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .thread{min-width:210px;border-bottom:0;border-right:1px solid var(--line)}
+  .pane{height:480px}
+  .proj .t{flex-direction:column}
+  .price{text-align:left}
+  .hero{padding-block:36px 44px}
+  .search{flex-direction:column}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <button class="logo" data-act="go" data-to="home" aria-label="Freelanze home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:.72"/></linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#lg)"/>
+        <path d="M13 29V12h15M13 20.5h10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="28.5" cy="28.5" r="3.2" fill="#FFB35C"/>
+      </svg>
+      <b>Free<span>lanze</span></b>
+    </button>
+    <nav class="nav" aria-label="Main" id="nav"></nav>
+    <div class="spacer"></div>
+    <button class="iconbtn" data-act="theme" id="themebtn" aria-label="Toggle dark and light theme" title="Toggle theme"></button>
+    <div class="relpos">
+      <button class="iconbtn" data-act="notif" aria-label="Notifications"><span id="bell"></span><span class="dot" id="ndot">3</span></button>
+      <div class="pop" id="npop" hidden></div>
+    </div>
+    <button class="btn signin" data-act="auth" id="authbtn">Sign in</button>
+    <button class="btn primary signin" data-act="go" data-to="post">Post a project</button>
+    <button class="iconbtn menu-btn" data-act="menu" aria-label="Open menu" id="menubtn"></button>
+  </div>
+  <div class="wrap"><div class="drawer" id="drawer"></div></div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view" data-view="home" hidden>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="chip accent"><span class="ico" id="shieldi"></span>Milestone payments held in escrow</span>
+        <h1 style="margin-top:16px">Hire the right freelancer for the work in front of <em>you.</em></h1>
+        <p class="lead">Post a project, compare bids from vetted professionals, and release payment only when each milestone is delivered.</p>
+        <form class="search" data-form="heroSearch" role="search">
+          <input class="in" id="hero-q" placeholder="Try: React dashboard, logo design, SEO writer" aria-label="Search projects">
+          <button class="btn primary" type="submit">Search projects</button>
+        </form>
+        <div class="pop-tags">Popular: <button data-act="quick" data-q="React">React</button><button data-act="quick" data-q="Logo">Logo design</button><button data-act="quick" data-q="SEO">SEO</button><button data-act="quick" data-q="Python">Python</button><button data-act="quick" data-q="Figma">Figma</button></div>
+        <div class="statrow" id="homestats"></div>
+      </div>
+      <div class="escrow" aria-label="Example of a protected project">
+        <div class="top"><div><span class="chip good">Funded in escrow</span><h4 style="margin-top:10px">Flutter app for gym class booking</h4><p class="sm muted" style="margin-top:4px">Fixed price, 3 milestones</p></div><b style="font-family:var(--f-display);font-size:22px">$3,600</b></div>
+        <div class="ms">
+          <div><span class="ck done" data-ic="check"></span>Wireframes and clickable prototype<span class="amt">$800</span></div>
+          <div><span class="ck now" data-ic="clock"></span>Booking flow and payments<span class="amt">$1,800</span></div>
+          <div><span class="ck">3</span>Store release and handover<span class="amt">$1,000</span></div>
+        </div>
+        <div><div class="meter"><i style="width:22%"></i></div><p class="sm muted" style="margin-top:8px">$800 released · $2,800 protected</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sh"><h3>Browse by category</h3><button class="btn ghost sm" data-act="go" data-to="projects">All projects <span data-ic="chevron"></span></button></div>
+    <div class="grid4" id="cats"></div>
+  </div>
+
+  <div class="section">
+    <div class="sh"><h3>Latest projects</h3><button class="btn ghost sm" data-act="go" data-to="projects">See all <span data-ic="chevron"></span></button></div>
+    <div class="list" id="home-projects"></div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sh" style="display:flex;justify-content:space-between;margin-bottom:18px"><h3 style="font-size:clamp(22px,3vw,28px)">How Freelanze works</h3></div>
+      <div class="steps">
+        <div class="step"><div class="ico" data-ic="file"></div><h4>Post your project</h4><p>Describe the work, set a fixed or hourly budget and choose the skills you need.</p></div>
+        <div class="step"><div class="ico" data-ic="users"></div><h4>Compare bids</h4><p>Freelancers send proposals with a price and timeline. Chat with the ones you like.</p></div>
+        <div class="step"><div class="ico" data-ic="shield"></div><h4>Fund milestones</h4><p>Deposit each milestone into escrow. The freelancer starts with the money secured.</p></div>
+        <div class="step"><div class="ico" data-ic="check"></div><h4>Release on delivery</h4><p>Approve the work, release the payment and leave a review for the next client.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sh"><h3>Top-rated freelancers</h3><button class="btn ghost sm" data-act="go" data-to="freelancers">Browse all <span data-ic="chevron"></span></button></div>
+    <div class="grid4" id="home-fl"></div>
+  </div>
+
+  <div class="section">
+    <div class="cta"><div><h3>Have work that needs doing?</h3><p style="margin-top:6px;opacity:.85">Post it in two minutes and start receiving bids today.</p></div><button class="btn lg" data-act="go" data-to="post">Post a project</button></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="view" data-view="projects" hidden>
+  <div class="head"><div><h2>Browse projects</h2><p>Find open work that matches your skills, then send a bid.</p></div><button class="btn primary" data-act="go" data-to="post"><span data-ic="plus"></span>Post a project</button></div>
+  <div class="layout">
+    <aside class="card filters" aria-label="Project filters">
+      <label class="f">Keyword<input class="in" id="p-q" data-filter="projects" placeholder="Skill or title"></label>
+      <label class="f">Category<select class="in" id="p-cat" data-filter="projects"></select></label>
+      <label class="f">Payment type<select class="in" id="p-type" data-filter="projects"><option value="">Fixed and hourly</option><option value="fixed">Fixed price</option><option value="hourly">Hourly</option></select></label>
+      <label class="f">Minimum budget: <b id="p-minv" style="color:var(--ink)">$0</b><input type="range" id="p-min" data-filter="projects" min="0" max="3000" step="100" value="0"></label>
+      <label class="f">Sort by<select class="in" id="p-sort" data-filter="projects"><option value="new">Newest</option><option value="high">Highest budget</option><option value="few">Fewest bids</option></select></label>
+      <label class="f" style="grid-template-columns:auto 1fr;align-items:center;gap:10px"><input type="checkbox" id="p-saved" data-filter="projects" style="accent-color:var(--accent);width:18px;height:18px">Saved projects only</label>
+      <button class="btn sm" data-act="resetp">Reset filters</button>
+    </aside>
+    <div><p class="muted sm" id="p-count" style="margin-bottom:12px"></p><div class="list" id="p-list"></div><div style="text-align:center;margin-top:18px"><button class="btn" id="p-more" data-act="morep">Load more</button></div></div>
+  </div>
+</section>
+
+<!-- FREELANCERS -->
+<section class="view" data-view="freelancers" hidden>
+  <div class="head"><div><h2>Find freelancers</h2><p>Search by skill, rate and rating, then invite someone to your project.</p></div></div>
+  <div class="card row" style="margin-bottom:20px;align-items:end">
+    <label class="f" style="flex:2;min-width:180px">Skill or name<input class="in" id="f-q" data-filter="fl" placeholder="e.g. Figma, Python, Priya"></label>
+    <label class="f" style="flex:1;min-width:140px">Country<select class="in" id="f-country" data-filter="fl"></select></label>
+    <label class="f" style="flex:1;min-width:140px">Min rating<select class="in" id="f-rate" data-filter="fl"><option value="0">Any</option><option value="4.5">4.5+</option><option value="4.8">4.8+</option></select></label>
+    <label class="f" style="flex:1;min-width:140px">Max hourly rate: <b id="f-maxv" style="color:var(--ink)">$100</b><input type="range" id="f-max" data-filter="fl" min="10" max="100" step="5" value="100"></label>
+    <label class="f" style="flex:1;min-width:140px">Sort<select class="in" id="f-sort" data-filter="fl"><option value="rating">Top rated</option><option value="earned">Most earned</option><option value="low">Lowest rate</option></select></label>
+  </div>
+  <p class="muted sm" id="f-count" style="margin-bottom:12px"></p>
+  <div class="grid3" id="f-list"></div>
+</section>
+
+<!-- CONTESTS -->
+<section class="view" data-view="contests" hidden>
+  <div class="head"><div><h2>Contests</h2><p>Set a prize, receive entries from many designers and writers, and pick a winner.</p></div><button class="btn primary" data-act="launchc"><span data-ic="trophy"></span>Start a contest</button></div>
+  <div class="tabs" id="c-tabs"></div>
+  <div class="grid3" id="c-list"></div>
+</section>
+
+<!-- POST -->
+<section class="view" data-view="post" hidden>
+  <div class="head"><div><h2>Post a project</h2><p>Tell freelancers what you need. Posting is free and bids start arriving within minutes.</p></div></div>
+  <div class="postgrid">
+    <form class="card stack" data-form="post" id="postform" novalidate>
+      <label class="f">Project title<input class="in" id="n-title" maxlength="90" placeholder="e.g. Build a booking website for my salon" required></label>
+      <label class="f">Describe the work<textarea class="in" id="n-desc" placeholder="What needs to be built or written, what you already have, and what a great result looks like." required></textarea></label>
+      <div class="grid2">
+        <label class="f">Category<select class="in" id="n-cat"></select></label>
+        <label class="f">Deadline<select class="in" id="n-dl"><option>Within 3 days</option><option selected>Within 1 week</option><option>Within 2 weeks</option><option>Within 1 month</option><option>Flexible</option></select></label>
+      </div>
+      <div class="f"><span>Skills required</span>
+        <div class="tagbox" id="n-tags"><input id="n-tagin" placeholder="Type a skill and press Enter" aria-label="Add a skill"></div></div>
+      <div class="f"><span>Payment type</span><div class="seg" id="n-seg"><button type="button" data-act="ptype" data-v="fixed" aria-pressed="true">Fixed price</button><button type="button" data-act="ptype" data-v="hourly" aria-pressed="false">Hourly rate</button></div></div>
+      <div class="grid2">
+        <label class="f"><span id="n-minl">Minimum budget (USD)</span><input class="in" id="n-min" type="number" min="5" value="300"></label>
+        <label class="f"><span id="n-maxl">Maximum budget (USD)</span><input class="in" id="n-max" type="number" min="5" value="800"></label>
+      </div>
+      <div class="row"><button class="btn primary lg" type="submit">Post project</button><span class="muted sm" id="n-err" role="alert"></span></div>
+    </form>
+    <div class="card previewcard"><p class="muted sm" style="margin-bottom:12px">Live preview</p><div id="n-prev"></div></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="view" data-view="dashboard" hidden>
+  <div class="head"><div><h2 id="d-hello">Your workspace</h2><p>Track bids, contracts and money in one place. Figures shown are sample data.</p></div>
+    <div class="row"><button class="btn" data-act="deposit"><span data-ic="plus"></span>Deposit</button><button class="btn primary" data-act="withdraw"><span data-ic="wallet"></span>Withdraw</button></div></div>
+  <div class="grid4" id="d-stats"></div>
+  <div class="dgrid">
+    <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h4>Earnings, last 12 months</h4><span class="chip accent" id="d-year"></span></div><div id="d-chart"></div></div>
+    <div class="card"><h4 style="margin-bottom:14px">Contracts and milestones</h4><div id="d-contracts"></div></div>
+  </div>
+  <div class="dgrid">
+    <div class="card"><h4 style="margin-bottom:8px">My bids</h4><div class="tw"><table><thead><tr><th>Project</th><th class="num">My bid</th><th>Status</th></tr></thead><tbody id="d-bids"></tbody></table></div></div>
+    <div class="card"><h4 style="margin-bottom:8px">Projects I posted</h4><div id="d-mine"></div></div>
+  </div>
+</section>
+
+<!-- MESSAGES -->
+<section class="view" data-view="messages" hidden>
+  <div class="head"><div><h2>Messages</h2><p>Talk to clients and freelancers before and during a project.</p></div></div>
+  <div class="card pad0 chat">
+    <div class="threads" id="threads"></div>
+    <div class="pane"><div class="ph" id="ph"></div><div class="msgs" id="msgs" aria-live="polite"></div>
+      <form class="composer" data-form="send"><input class="in" id="msgin" placeholder="Write a message" aria-label="Message" autocomplete="off"><button class="btn primary" type="submit" aria-label="Send"><span data-ic="send"></span>Send</button></form></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="view" data-view="pricing" hidden>
+  <div class="head" style="justify-content:center;text-align:center"><div><h2>Memberships</h2><p style="margin-inline:auto">Start free. Upgrade for more bids, lower fees and priority support.</p></div></div>
+  <div class="row" style="justify-content:center;margin-bottom:28px"><div class="seg" id="bill"><button data-act="bill" data-v="m" aria-pressed="true">Monthly</button><button data-act="bill" data-v="y" aria-pressed="false">Yearly, save 20%</button></div></div>
+  <div class="grid4" id="plans" style="align-items:stretch"></div>
+  <div class="section faq"><h3 style="font-size:26px;margin-bottom:12px">Questions</h3>
+    <details><summary>How does milestone escrow work?</summary><p>You deposit the amount for a milestone before work starts. The money stays held until you approve the delivery and release it.</p></details>
+    <details><summary>What fees does Freelanze charge?</summary><p>Posting a project is free. Freelancers pay a service fee on each paid milestone, which drops on higher memberships.</p></details>
+    <details><summary>Can I hire for hourly work?</summary><p>Yes. Choose hourly when you post, and pay weekly against logged hours with a cap you set.</p></details>
+    <details><summary>What if I'm not happy with the result?</summary><p>Open a dispute on the milestone. A mediator reviews the work and the messages and decides how the escrow is split.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="logo" style="cursor:default"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" style="fill:var(--accent)"/><path d="M13 29V12h15M13 20.5h10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28.5" cy="28.5" r="3.2" fill="#FFB35C"/></svg><b>Free<span>lanze</span></b></div><p class="muted sm" style="margin-top:12px;max-width:34ch">A marketplace where clients and freelancers work together with payments protected at every step.</p></div>
+      <div><h4>Clients</h4><button class="l" data-act="go" data-to="post">Post a project</button><button class="l" data-act="go" data-to="freelancers">Find freelancers</button><button class="l" data-act="go" data-to="contests">Run a contest</button></div>
+      <div><h4>Freelancers</h4><button class="l" data-act="go" data-to="projects">Browse projects</button><button class="l" data-act="go" data-to="contests">Enter contests</button><button class="l" data-act="go" data-to="dashboard">Your workspace</button></div>
+      <div><h4>Company</h4><button class="l" data-act="go" data-to="pricing">Memberships</button><button class="l" data-act="go" data-to="messages">Messages</button><button class="l" data-act="toast" data-m="Help centre is not part of this prototype">Help centre</button></div>
+    </div>
+    <div class="legal"><span>© 2026 Freelanze. Prototype with sample data.</span><span>Payments, accounts and messaging run locally in this page.</span></div>
+  </div>
+</footer>
+
+<div id="modal" class="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var money=function(n){return '$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:0})};
+var P={
+ search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+ star:'<polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+ briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+ trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1.1 1.2C7.8 18.7 7 20.2 7 22M14 14.7V17c0 .6.5 1 1.1 1.2 1.1.5 1.9 2 1.9 3.8M18 2H6v7a6 6 0 0 0 12 0V2z"/>',
+ users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ wallet:'<path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>',
+ bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+ sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>',
+ moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ send:'<path d="m22 2-11 11M22 2l-7 20-4-9-9-4z"/>',
+ upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+ chevron:'<path d="m9 18 6-6-6-6"/>',
+ menu:'<path d="M3 12h18M3 6h18M3 18h18"/>',
+ dollar:'<path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+ trend:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+ code:'<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+ pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ phone:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+ data:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.7-4 3-9 3s-9-1.3-9-3M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/>',
+ video:'<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+ layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+ mega:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
+ bolt:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
+};
+function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>'}
+function hydrateIcons(root){$$('[data-ic]',root).forEach(function(el){if(!el.firstChild)el.innerHTML=ic(el.dataset.ic)});}
+
+/* ---------- data ---------- */
+var CATS=[
+ {n:'Web & Software',i:'code',d:'Websites, APIs, e-commerce'},
+ {n:'Mobile Apps',i:'phone',d:'iOS, Android, cross-platform'},
+ {n:'Design & Creative',i:'layers',d:'Logos, UI, branding'},
+ {n:'Writing & Content',i:'pen',d:'Articles, copy, translation'},
+ {n:'Marketing & SEO',i:'mega',d:'Ads, SEO, social media'},
+ {n:'Data & AI',i:'data',d:'Models, analytics, chatbots'},
+ {n:'Video & Audio',i:'video',d:'Editing, animation, voice'},
+ {n:'Business & Admin',i:'briefcase',d:'Assistants, research, finance'}
+];
+var PROJECTS=[
+ {id:1,t:'Build a React dashboard for a logistics startup',d:'We need a responsive admin dashboard showing live shipment status, route maps and delivery KPIs. REST API already exists. Looking for clean component architecture and TypeScript.',c:'Web & Software',ty:'fixed',min:1500,max:3000,sk:['React','TypeScript','REST API','Charts'],bids:24,avg:2150,ago:'2 hours ago',cl:{n:'Northwind Freight',co:'United States',v:1,r:4.9}},
+ {id:2,t:'Flutter app for gym class booking',d:'Members browse classes, book a spot, pay by card and get reminders. Admin web panel is out of scope. Design files are ready in Figma.',c:'Mobile Apps',ty:'fixed',min:2500,max:5000,sk:['Flutter','Firebase','Stripe'],bids:18,avg:3600,ago:'5 hours ago',cl:{n:'PulseFit Studios',co:'United Kingdom',v:1,r:4.8}},
+ {id:3,t:'Brand identity and logo set for a coffee roaster',d:'Small-batch roaster launching in January. Need a primary logo, secondary mark, colour palette and packaging label template.',c:'Design & Creative',ty:'fixed',min:400,max:900,sk:['Logo Design','Branding','Illustrator'],bids:41,avg:620,ago:'1 day ago',cl:{n:'Ember & Oak',co:'Canada',v:1,r:4.7}},
+ {id:4,t:'Weekly SEO blog posts for a B2B SaaS',d:'Four 1,500 word articles a month on HR software topics. Keyword briefs supplied. Must show real subject knowledge, not filler.',c:'Writing & Content',ty:'hourly',min:18,max:30,sk:['SEO Writing','SaaS','Copywriting'],bids:33,avg:24,ago:'1 day ago',cl:{n:'Rostr HR',co:'Australia',v:0,r:4.5}},
+ {id:5,t:'Google Ads account audit and restructure',d:'Spend is about $6k a month and returns are flat. Need an audit, a cleaner campaign structure and a 30 day optimisation plan.',c:'Marketing & SEO',ty:'fixed',min:300,max:700,sk:['Google Ads','PPC','Analytics'],bids:15,avg:480,ago:'2 days ago',cl:{n:'Lumen Optics',co:'Germany',v:1,r:4.6}},
+ {id:6,t:'Train a demand forecasting model on retail sales data',d:'Three years of weekly SKU sales across 40 stores. Need a baseline and a gradient boosted model with backtests, plus a notebook we can rerun.',c:'Data & AI',ty:'fixed',min:2000,max:4500,sk:['Python','scikit-learn','Time Series'],bids:12,avg:3100,ago:'2 days ago',cl:{n:'Harbor Grocers',co:'United States',v:1,r:4.9}},
+ {id:7,t:'Edit 12 short product videos for social',d:'Raw footage is shot. Need vertical cuts with captions, light colour work and music. Brand guide provided. Delivery in two batches.',c:'Video & Audio',ty:'fixed',min:600,max:1200,sk:['Premiere Pro','After Effects','Captions'],bids:27,avg:840,ago:'3 days ago',cl:{n:'Terra Skincare',co:'France',v:1,r:4.8}},
+ {id:8,t:'Virtual assistant for inbox and calendar management',d:'Twenty hours a week, mornings in US Eastern time. Triage email, schedule calls and prepare simple weekly reports for two founders.',c:'Business & Admin',ty:'hourly',min:8,max:14,sk:['Email Support','Scheduling','Google Workspace'],bids:52,avg:11,ago:'3 days ago',cl:{n:'Bright Path Ventures',co:'United States',v:1,r:4.7}},
+ {id:9,t:'Shopify theme customisation and speed optimisation',d:'Dawn-based theme with heavy apps. Mobile score is under 40. Need custom sections, image handling and cleanup of unused scripts.',c:'Web & Software',ty:'fixed',min:500,max:1100,sk:['Shopify','Liquid','Web Performance'],bids:36,avg:760,ago:'4 days ago',cl:{n:'Kinfolk Home',co:'Netherlands',v:0,r:4.4}},
+ {id:10,t:'Node.js API integration with Stripe and Razorpay',d:'Add subscription billing with both gateways to an existing Express app. Webhooks, retries and proper reconciliation reports are required.',c:'Web & Software',ty:'hourly',min:25,max:45,sk:['Node.js','Stripe','Razorpay','Webhooks'],bids:19,avg:34,ago:'4 days ago',cl:{n:'LedgerLoop',co:'India',v:1,r:4.8}},
+ {id:11,t:'UI design for a fintech onboarding flow in Figma',d:'Mobile first KYC and account opening flow, about 14 screens, with a small component library and a clickable prototype.',c:'Design & Creative',ty:'fixed',min:900,max:2000,sk:['Figma','UI Design','Prototyping'],bids:29,avg:1350,ago:'5 days ago',cl:{n:'Quill Bank',co:'Singapore',v:1,r:4.9}},
+ {id:12,t:'Translate product documentation from English to German',d:'About 18,000 words of technical documentation for industrial sensors. Glossary available. Native German speaker with engineering background preferred.',c:'Writing & Content',ty:'fixed',min:350,max:800,sk:['Translation','German','Technical Writing'],bids:14,avg:540,ago:'5 days ago',cl:{n:'Sensora GmbH',co:'Germany',v:1,r:4.6}},
+ {id:13,t:'Build a RAG chatbot over internal PDFs',d:'Support team wants answers grounded in about 2,000 PDF manuals with citations. Needs evaluation set and a simple admin screen to re-index.',c:'Data & AI',ty:'hourly',min:40,max:70,sk:['LLM','Python','Vector Search','FastAPI'],bids:21,avg:56,ago:'6 days ago',cl:{n:'Atlas Machinery',co:'United States',v:1,r:4.7}},
+ {id:14,t:'iOS widget and Apple Watch companion for a habit tracker',d:'Existing SwiftUI app. Add lock screen widgets, a Watch app with complications and HealthKit sync for step counts.',c:'Mobile Apps',ty:'fixed',min:1800,max:3500,sk:['SwiftUI','WidgetKit','HealthKit'],bids:9,avg:2700,ago:'6 days ago',cl:{n:'Streakly',co:'Sweden',v:0,r:4.5}}
+];
+var COLORS=['#2750F5','#0A8F51','#B5367A','#C25A00','#7A3FD1','#0B7C8C','#B3402D','#4A5568'];
+var FL=[
+ {id:1,n:'Priya Raman',t:'Full-stack engineer, React and Node',co:'India',rate:38,r:4.9,rv:212,earn:184000,jobs:236,sk:['React','Node.js','TypeScript','AWS'],on:1},
+ {id:2,n:'Lucas Ferreira',t:'Brand and logo designer',co:'Portugal',rate:45,r:4.9,rv:148,earn:96000,jobs:171,sk:['Logo Design','Branding','Illustrator'],on:1},
+ {id:3,n:'Amara Okafor',t:'Data scientist, forecasting and NLP',co:'Nigeria',rate:55,r:4.8,rv:97,earn:121000,jobs:104,sk:['Python','scikit-learn','LLM','SQL'],on:0},
+ {id:4,n:'Jonas Weber',t:'Technical translator, EN to DE',co:'Germany',rate:32,r:4.8,rv:301,earn:88000,jobs:340,sk:['Translation','German','Technical Writing'],on:1},
+ {id:5,n:'Mei Lin',t:'Product designer for fintech',co:'Singapore',rate:62,r:5.0,rv:64,earn:74000,jobs:71,sk:['Figma','UI Design','Prototyping'],on:1},
+ {id:6,n:'Diego Alvarez',t:'Flutter and iOS developer',co:'Argentina',rate:48,r:4.7,rv:119,earn:109000,jobs:133,sk:['Flutter','SwiftUI','Firebase'],on:0},
+ {id:7,n:'Sofia Marino',t:'SEO strategist and content writer',co:'Italy',rate:28,r:4.6,rv:188,earn:63000,jobs:205,sk:['SEO Writing','Google Ads','Analytics'],on:1},
+ {id:8,n:'Kwame Mensah',t:'Video editor and motion designer',co:'Ghana',rate:30,r:4.8,rv:132,earn:58000,jobs:156,sk:['Premiere Pro','After Effects','Captions'],on:1},
+ {id:9,n:'Hannah Cole',t:'Executive virtual assistant',co:'United States',rate:20,r:4.9,rv:276,earn:71000,jobs:289,sk:['Scheduling','Email Support','Google Workspace'],on:1},
+ {id:10,n:'Arjun Mehta',t:'Shopify and e-commerce developer',co:'India',rate:26,r:4.6,rv:164,earn:67000,jobs:198,sk:['Shopify','Liquid','Web Performance'],on:0},
+ {id:11,n:'Elena Petrova',t:'Machine learning engineer',co:'Serbia',rate:70,r:4.9,rv:58,earn:132000,jobs:63,sk:['LLM','Python','Vector Search','FastAPI'],on:1},
+ {id:12,n:'Tom Gallagher',t:'Backend engineer, payments',co:'Ireland',rate:65,r:4.8,rv:83,earn:117000,jobs:92,sk:['Node.js','Stripe','Webhooks','PostgreSQL'],on:0}
+];
+var CONTESTS=[
+ {id:1,t:'Logo for an urban beekeeping brand',c:'Design',prize:350,en:86,days:5,d:'Modern, friendly mark that works small on jars and large on vans.'},
+ {id:2,t:'Name for a meal-planning app',c:'Naming',prize:200,en:312,days:3,d:'Short, memorable, easy to spell, with a .com or .app available.'},
+ {id:3,t:'Packaging illustration for oat milk',c:'Design',prize:500,en:54,days:8,d:'Hand-drawn feel, three colours max, readable on a shelf.'},
+ {id:4,t:'Tagline for an accounting platform',c:'Writing',prize:150,en:178,days:2,d:'Under eight words, confident and plain, no jargon.'},
+ {id:5,t:'Mobile onboarding screens for a language app',c:'Design',prize:700,en:39,days:10,d:'Four screens, friendly illustration, accessible contrast.'},
+ {id:6,t:'Product description rewrite for 10 items',c:'Writing',prize:250,en:61,days:6,d:'Outdoor gear catalogue. Keep it specific and skip hype.'}
+];
+var state={
+ user:null,saved:{2:1,11:1},bids:[{pid:1,amt:2400,days:21,st:'Shortlisted'},{pid:10,amt:34,days:14,st:'Pending'},{pid:13,amt:58,days:30,st:'Pending'}],
+ mine:[{t:'Landing page copy for a yoga studio',b:'$200 - $400',bids:11,st:'Open'}],
+ balance:2480,escrow:3600,earned:[1200,1850,900,2100,2600,1750,3100,2400,2950,3300,2800,3650],
+ contracts:[
+  {id:1,t:'Flutter app for gym class booking',role:'employer',who:'Diego Alvarez',ms:[{n:'Wireframes and prototype',a:800,s:'released'},{n:'Booking flow and payments',a:1800,s:'funded'},{n:'Store release and handover',a:1000,s:'pending'}]},
+  {id:2,t:'Brand refresh for Ember & Oak',role:'freelancer',who:'Ember & Oak',ms:[{n:'Logo concepts',a:300,s:'released'},{n:'Final files and guidelines',a:450,s:'funded'}]}
+ ],
+ threads:[
+  {id:1,n:'Diego Alvarez',sub:'Flutter app for gym class booking',on:1,m:[{me:0,x:'Booking flow is on staging. Can you try a test class?',t:'09:12'},{me:1,x:'Yes, testing now. Payment step looks great so far.',t:'09:40'}]},
+  {id:2,n:'Northwind Freight',sub:'React dashboard',on:0,m:[{me:0,x:'Thanks for your bid. Can you share a similar dashboard you built?',t:'Yesterday'}]},
+  {id:3,n:'Mei Lin',sub:'Fintech onboarding flow',on:1,m:[{me:1,x:'Hi Mei, are you free to start next week?',t:'Mon'},{me:0,x:'I am. Send over the brief and I will confirm scope tomorrow.',t:'Mon'}]}
+ ],
+ cur:1,notes:[{x:'Diego submitted a milestone for review',r:0},{x:'Your bid on the React dashboard was shortlisted',r:0},{x:'Ember & Oak funded the final milestone',r:0},{x:'Welcome to Freelanze. Complete your profile to win more work.',r:1}],
+ plist:8,ctab:'All',billing:'m',ptype:'fixed',tags:['Design']
+};
+
+/* ---------- helpers ---------- */
+function toast(m){var t=document.createElement('div');t.className='toast';t.innerHTML=ic('check')+'<span>'+esc(m)+'</span>';$('#toasts').appendChild(t);setTimeout(function(){t.remove()},3200)}
+function avatar(name,i){var ini=name.split(' ').map(function(w){return w[0]}).slice(0,2).join('').toUpperCase();return '<div class="avatar" style="background:'+COLORS[i%COLORS.length]+'">'+esc(ini)+'</div>'}
+function stars(r){return '<span class="stars">'+ic('star')+r.toFixed(1)+'</span>'}
+function priceOf(p){return p.ty==='hourly'?'<b>$'+p.min+' - $'+p.max+'</b><span>per hour</span>':'<b>'+money(p.min)+' - '+money(p.max)+'</b><span>fixed price</span>'}
+function pcard(p){
+ return '<article class="proj" data-act="open" data-id="'+p.id+'" tabindex="0">'+
+ '<div class="t"><h3>'+esc(p.t)+'</h3><div class="price">'+priceOf(p)+'</div></div>'+
+ '<p>'+esc(p.d)+'</p><div class="skills">'+p.sk.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join('')+'</div>'+
+ '<div class="meta"><span>'+ic('clock')+esc(p.ago)+'</span><span>'+ic('users')+p.bids+' bids</span><span>'+ic('dollar')+'avg '+(p.ty==='hourly'?'$'+p.avg+'/hr':money(p.avg))+'</span>'+
+ (p.cl.v?'<span class="chip good">'+ic('check')+'Verified client</span>':'')+
+ '<span style="margin-left:auto"><button class="heart'+(state.saved[p.id]?' on':'')+'" data-act="save" data-id="'+p.id+'" aria-label="Save project">'+ic('heart')+'</button></span></div></article>';
+}
+function flcard(f){
+ return '<article class="fl"><div class="h">'+avatar(f.n,f.id)+(f.on?'<span style="display:none"></span>':'')+'<div style="min-width:0"><h3>'+esc(f.n)+'</h3><p class="sm muted">'+esc(f.t)+'</p></div></div>'+
+ '<div class="meta"><span>'+ic('pin')+esc(f.co)+'</span>'+stars(f.r)+'<span>('+f.rv+')</span>'+(f.on?'<span class="chip good">Online</span>':'')+'</div>'+
+ '<div class="skills">'+f.sk.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join('')+'</div>'+
+ '<div class="stats"><div><b>$'+f.rate+'</b><span>per hour</span></div><div><b>'+f.jobs+'</b><span>jobs done</span></div><div><b>'+money(f.earn)+'</b><span>earned</span></div></div>'+
+ '<div class="row"><button class="btn primary" style="flex:1" data-act="hire" data-id="'+f.id+'">Invite to project</button><button class="btn" data-act="chatfl" data-id="'+f.id+'" aria-label="Message">'+ic('message')+'</button></div></article>';
+}
+
+/* ---------- routing ---------- */
+var VIEWS=['home','projects','freelancers','contests','post','dashboard','messages','pricing'];
+var NAV=[['projects','Projects'],['freelancers','Freelancers'],['contests','Contests'],['post','Post a project'],['dashboard','Workspace'],['messages','Messages'],['pricing','Pricing']];
+function current(){var h=(location.hash||'').slice(1);return VIEWS.indexOf(h)>-1?h:'home'}
+function show(){
+ var v=current();
+ $$('.view').forEach(function(s){s.hidden=s.dataset.view!==v});
+ var html=NAV.map(function(n){return '<button data-act="go" data-to="'+n[0]+'"'+(n[0]===v?' aria-current="page"':'')+'>'+n[1]+'</button>'}).join('');
+ $('#nav').innerHTML=html; $('#drawer').innerHTML=html;
+ $('#drawer').classList.remove('open');
+ ({home:renderHome,projects:renderProjects,freelancers:renderFl,contests:renderContests,post:renderPostPrev,dashboard:renderDash,messages:renderChat,pricing:renderPricing})[v]();
+ window.scrollTo(0,0);
+}
+function go(v){if(location.hash==='#'+v)show();else location.hash=v}
+window.addEventListener('hashchange',show);
+
+/* ---------- modal ---------- */
+function openModal(html,narrow){var s=$('#sheet');s.className='sheet'+(narrow?' narrow':'');s.innerHTML='<button class="iconbtn x" data-act="close" aria-label="Close">'+ic('x')+'</button>'+html;$('#modal').hidden=false;hydrateIcons(s);var f=$('input,textarea,select',s);if(f)setTimeout(function(){f.focus()},30)}
+function closeModal(){$('#modal').hidden=true;$('#sheet').innerHTML=''}
+$('#modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('#modal').hidden)closeModal();$('#npop').hidden=true}if((e.key==='Enter')&&e.target.matches&&e.target.matches('.proj')){e.target.click()}});
+
+/* ---------- renders ---------- */
+function renderHome(){
+ var open=PROJECTS.length, bids=PROJECTS.reduce(function(a,p){return a+p.bids},0);
+ $('#homestats').innerHTML='<div><b>'+open+'</b><span>open projects</span></div><div><b>'+FL.length+'</b><span>featured freelancers</span></div><div><b>'+bids+'</b><span>bids placed</span></div><div><b>'+CONTESTS.length+'</b><span>live contests</span></div>';
+ $('#cats').innerHTML=CATS.map(function(c){var n=PROJECTS.filter(function(p){return p.c===c.n}).length;return '<button class="cat" data-act="cat" data-c="'+esc(c.n)+'"><div class="ico">'+ic(c.i)+'</div><b>'+esc(c.n)+'</b><span>'+esc(c.d)+' · '+n+' open</span></button>'}).join('');
+ $('#home-projects').innerHTML=PROJECTS.slice(0,4).map(pcard).join('');
+ $('#home-fl').innerHTML=FL.slice().sort(function(a,b){return b.r-a.r}).slice(0,4).map(flcard).join('');
+ hydrateIcons();
+}
+function pfilter(){
+ var q=$('#p-q').value.trim().toLowerCase(),c=$('#p-cat').value,ty=$('#p-type').value,mn=+$('#p-min').value,so=$('#p-sort').value,sv=$('#p-saved').checked;
+ $('#p-minv').textContent=money(mn);
+ var a=PROJECTS.filter(function(p){
+  if(q&&(p.t+' '+p.d+' '+p.sk.join(' ')).toLowerCase().indexOf(q)<0)return false;
+  if(c&&p.c!==c)return false; if(ty&&p.ty!==ty)return false;
+  if(mn&&p.ty==='fixed'&&p.max<mn)return false; if(mn&&p.ty==='hourly')return false;
+  if(sv&&!state.saved[p.id])return false; return true});
+ if(so==='high')a.sort(function(x,y){return y.max-x.max}); else if(so==='few')a.sort(function(x,y){return x.bids-y.bids});
+ return a;
+}
+function renderProjects(){
+ var sel=$('#p-cat'); if(!sel.options.length){sel.innerHTML='<option value="">All categories</option>'+CATS.map(function(c){return '<option>'+esc(c.n)+'</option>'}).join('')}
+ var a=pfilter(), shown=a.slice(0,state.plist);
+ $('#p-count').textContent=a.length+' project'+(a.length===1?'':'s')+' found';
+ $('#p-list').innerHTML=shown.length?shown.map(pcard).join(''):'<div class="empty">No projects match these filters. Try removing one.</div>';
+ $('#p-more').hidden=a.length<=state.plist;
+ hydrateIcons();
+}
+function flfilter(){
+ var q=$('#f-q').value.trim().toLowerCase(),co=$('#f-country').value,r=+$('#f-rate').value,mx=+$('#f-max').value,so=$('#f-sort').value;
+ $('#f-maxv').textContent='$'+mx;
+ var a=FL.filter(function(f){if(q&&(f.n+' '+f.t+' '+f.sk.join(' ')).toLowerCase().indexOf(q)<0)return false;if(co&&f.co!==co)return false;if(f.r<r)return false;if(f.rate>mx)return false;return true});
+ if(so==='rating')a.sort(function(x,y){return y.r-x.r}); else if(so==='earned')a.sort(function(x,y){return y.earn-x.earn}); else a.sort(function(x,y){return x.rate-y.rate});
+ return a;
+}
+function renderFl(){
+ var sel=$('#f-country'); if(!sel.options.length){var cs=[];FL.forEach(function(f){if(cs.indexOf(f.co)<0)cs.push(f.co)});cs.sort();sel.innerHTML='<option value="">All countries</option>'+cs.map(function(c){return '<option>'+esc(c)+'</option>'}).join('')}
+ var a=flfilter(); $('#f-count').textContent=a.length+' freelancer'+(a.length===1?'':'s');
+ $('#f-list').innerHTML=a.length?a.map(flcard).join(''):'<div class="empty" style="grid-column:1/-1">No freelancers match. Raise the maximum rate or clear the search.</div>';
+ hydrateIcons();
+}
+function renderContests(){
+ var tabs=['All','Design','Writing','Naming'];
+ $('#c-tabs').innerHTML=tabs.map(function(t){return '<button data-act="ctab" data-t="'+t+'" aria-pressed="'+(state.ctab===t)+'">'+t+'</button>'}).join('');
+ var a=CONTESTS.filter(function(c){return state.ctab==='All'||c.c===state.ctab});
+ $('#c-list').innerHTML=a.map(function(c){return '<article class="contest"><div class="row" style="justify-content:space-between"><span class="chip accent">'+esc(c.c)+'</span><span class="chip warn">'+ic('clock')+c.days+' days left</span></div><h3 style="font-size:18px">'+esc(c.t)+'</h3><p class="muted sm">'+esc(c.d)+'</p><div class="row" style="justify-content:space-between"><div><div class="prize">'+money(c.prize)+'</div><span class="sm muted">prize, held in escrow</span></div><div style="text-align:right"><b style="font-family:var(--f-display);font-size:20px">'+c.en+'</b><div class="sm muted">entries</div></div></div><button class="btn primary" data-act="enter" data-id="'+c.id+'">Enter contest</button></article>'}).join('');
+ hydrateIcons();
+}
+function renderPostPrev(){
+ var sel=$('#n-cat'); if(!sel.options.length)sel.innerHTML=CATS.map(function(c){return '<option>'+esc(c.n)+'</option>'}).join('');
+ drawTags();
+ var t=$('#n-title').value.trim()||'Your project title',d=$('#n-desc').value.trim()||'Your description appears here. Clear scope and examples attract better bids.';
+ var mn=+$('#n-min').value||0,mx=+$('#n-max').value||0,h=state.ptype==='hourly';
+ var p={t:t,d:d,sk:state.tags.length?state.tags:['Skills'],ty:state.ptype,min:mn,max:mx,bids:0,avg:0,ago:'Just now',cl:{v:1},id:0};
+ $('#n-prev').innerHTML='<article class="proj" style="cursor:default"><div class="t"><h3>'+esc(t)+'</h3><div class="price">'+priceOf(p)+'</div></div><p>'+esc(d)+'</p><div class="skills">'+p.sk.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join('')+'</div><div class="meta"><span>'+ic('clock')+'Just now</span><span>'+ic('users')+'0 bids</span></div></article>';
+ $('#n-minl').textContent=h?'Minimum rate (USD per hour)':'Minimum budget (USD)';$('#n-maxl').textContent=h?'Maximum rate (USD per hour)':'Maximum budget (USD)';
+}
+function drawTags(){
+ var box=$('#n-tags'),inp=$('#n-tagin');$$('.chip',box).forEach(function(c){c.remove()});
+ state.tags.forEach(function(t,i){var c=document.createElement('span');c.className='chip accent';c.innerHTML=esc(t)+'<button type="button" data-act="rmtag" data-i="'+i+'" aria-label="Remove '+esc(t)+'">'+ic('x')+'</button>';box.insertBefore(c,inp)});
+}
+function chart(vals){
+ var W=640,H=250,L=48,B=30,T=14,R=8,n=vals.length,max=Math.max.apply(null,vals),step=1000,top=Math.ceil(max/step)*step,ticks=[];
+ for(var v=0;v<=top;v+=step)ticks.push(v);
+ var mo=['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'],bw=(W-L-R)/n,g='';
+ ticks.forEach(function(v){var y=H-B-(v/top)*(H-B-T);g+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+(v?'$'+v/1000+'k':'0')+'</text>'});
+ vals.forEach(function(v,i){var h=(v/top)*(H-B-T),x=L+i*bw+bw*.16,y=H-B-h;g+='<rect class="bar'+(i===n-1?' cur':'')+'" x="'+x+'" y="'+y+'" width="'+bw*.68+'" height="'+h+'" rx="4"><title>'+mo[i]+': '+money(v)+'</title></rect><text x="'+(x+bw*.34)+'" y="'+(H-10)+'" text-anchor="middle">'+mo[i]+'</text>'});
+ return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Monthly earnings from December to November">'+g+'</svg>';
+}
+function renderDash(){
+ var yr=state.earned.reduce(function(a,b){return a+b},0);
+ $('#d-hello').textContent=(state.user?'Welcome back, '+state.user.split(' ')[0]:'Your workspace');
+ $('#d-year').textContent=money(yr)+' total';
+ $('#d-stats').innerHTML=[['wallet','Wallet balance',money(state.balance)],['shield','Held in escrow',money(state.escrow)],['trend','Earned this year',money(yr)],['briefcase','Active bids',state.bids.length]].map(function(s){return '<div class="card stat"><span>'+ic(s[0])+s[1]+'</span><b>'+s[2]+'</b></div>'}).join('');
+ $('#d-chart').innerHTML=chart(state.earned);
+ $('#d-contracts').innerHTML=state.contracts.map(function(c,ci){
+  return '<div class="contract"><div class="ct"><div><b style="font-family:var(--f-display)">'+esc(c.t)+'</b><div class="sm muted">'+(c.role==='employer'?'You hired '+esc(c.who):'Working for '+esc(c.who))+'</div></div><span class="chip '+(c.role==='employer'?'accent':'good')+'">'+(c.role==='employer'?'Employer':'Freelancer')+'</span></div>'+
+  c.ms.map(function(m,mi){
+   var chip={released:'<span class="chip good">Released</span>',funded:'<span class="chip accent">Funded</span>',pending:'<span class="chip">Not funded</span>',review:'<span class="chip warn">In review</span>'}[m.s],btn='';
+   if(c.role==='employer'){if(m.s==='pending')btn='<button class="btn sm" data-act="fund" data-c="'+ci+'" data-m="'+mi+'">Fund</button>';if(m.s==='funded'||m.s==='review')btn='<button class="btn sm primary" data-act="release" data-c="'+ci+'" data-m="'+mi+'">Release</button>'}
+   else if(m.s==='funded')btn='<button class="btn sm primary" data-act="submitms" data-c="'+ci+'" data-m="'+mi+'">Submit work</button>';
+   return '<div class="mrow"><span class="nm">'+esc(m.n)+'</span><b style="font-variant-numeric:tabular-nums">'+money(m.a)+'</b>'+chip+btn+'</div>'}).join('')+'</div>'}).join('');
+ $('#d-bids').innerHTML=state.bids.map(function(b){var p=PROJECTS.filter(function(x){return x.id===b.pid})[0];if(!p)return '';var hr=p.ty==='hourly';return '<tr><td>'+esc(p.t)+'</td><td class="num">'+(hr?'$'+b.amt+'/hr':money(b.amt))+'</td><td><span class="chip '+(b.st==='Shortlisted'?'good':'')+'">'+esc(b.st)+'</span></td></tr>'}).join('')||'<tr><td colspan="3" class="muted">No bids yet. Browse projects to place your first one.</td></tr>';
+ $('#d-mine').innerHTML=state.mine.map(function(m){return '<div class="mrow" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="nm"><b>'+esc(m.t)+'</b><div class="sm muted">'+esc(m.b)+'</div></span><span class="chip">'+m.bids+' bids</span><span class="chip good">'+esc(m.st)+'</span></div>'}).join('');
+ hydrateIcons();
+}
+function renderChat(){
+ var t=state.threads;
+ $('#threads').innerHTML=t.map(function(x){var l=x.m[x.m.length-1];return '<button class="thread" data-act="thread" data-id="'+x.id+'" aria-current="'+(x.id===state.cur)+'">'+avatar(x.n,x.id)+'<div style="min-width:0"><b>'+esc(x.n)+'</b><span>'+esc(l?l.x:'No messages yet')+'</span></div></button>'}).join('');
+ var c=t.filter(function(x){return x.id===state.cur})[0]||t[0];if(!c)return;
+ $('#ph').innerHTML=avatar(c.n,c.id)+'<div><b style="font-family:var(--f-display)">'+esc(c.n)+'</b><div class="sm muted">'+esc(c.sub)+(c.on?' · Online':' · Offline')+'</div></div>';
+ $('#msgs').innerHTML=c.m.map(function(m){return '<div class="m'+(m.me?' me':'')+'">'+esc(m.x)+'<small>'+esc(m.t)+'</small></div>'}).join('');
+ var box=$('#msgs');box.scrollTop=box.scrollHeight;
+}
+var PLANS=[
+ {n:'Free',m:0,f:['8 bids per month','Standard support','Basic profile','5% fee on payments']},
+ {n:'Plus',m:5,f:['50 bids per month','Highlighted profile','Email support','Fee 4% on payments']},
+ {n:'Professional',m:19,hot:1,f:['150 bids per month','Priority in search','Chat support','Fee 3% on payments','Skill badges']},
+ {n:'Premier',m:49,f:['Unlimited bids','Featured in search','Dedicated manager','Fee 2% on payments','Private projects access']}
+];
+function renderPricing(){
+ $('#bill').innerHTML='<button data-act="bill" data-v="m" aria-pressed="'+(state.billing==='m')+'">Monthly</button><button data-act="bill" data-v="y" aria-pressed="'+(state.billing==='y')+'">Yearly, save 20%</button>';
+ $('#plans').innerHTML=PLANS.map(function(p){var v=state.billing==='y'?Math.round(p.m*.8):p.m;return '<div class="card plan'+(p.hot?' hot':'')+'">'+(p.hot?'<span class="badge">Most popular</span>':'')+'<h3 style="font-size:20px">'+p.n+'</h3><div><span class="p">'+(v?'$'+v:'$0')+'</span><span class="muted sm"> / month'+(state.billing==='y'&&v?', billed yearly':'')+'</span></div><ul>'+p.f.map(function(f){return '<li>'+ic('check')+f+'</li>'}).join('')+'</ul><button class="btn'+(p.hot?' primary':'')+'" style="margin-top:auto" data-act="plan" data-n="'+p.n+'">'+(p.m?'Choose '+p.n:'Current plan')+'</button></div>'}).join('');
+}
+
+/* ---------- modals ---------- */
+function openProject(id){
+ var p=PROJECTS.filter(function(x){return x.id===id})[0];if(!p)return;var hr=p.ty==='hourly';
+ openModal('<span class="chip accent">'+esc(p.c)+'</span><h3 style="margin-top:10px">'+esc(p.t)+'</h3>'+
+ '<div class="meta" style="margin-top:10px"><span>'+ic('clock')+esc(p.ago)+'</span><span>'+ic('users')+p.bids+' bids</span><span>'+ic('pin')+esc(p.cl.co)+'</span></div>'+
+ '<div class="grid2" style="margin-top:16px"><div class="card" style="padding:14px"><div class="sm muted">Budget</div><b style="font-family:var(--f-display);font-size:20px">'+(hr?'$'+p.min+' - $'+p.max+'/hr':money(p.min)+' - '+money(p.max))+'</b></div><div class="card" style="padding:14px"><div class="sm muted">Average bid</div><b style="font-family:var(--f-display);font-size:20px">'+(hr?'$'+p.avg+'/hr':money(p.avg))+'</b></div></div>'+
+ '<p style="margin-top:16px">'+esc(p.d)+'</p><div class="skills" style="margin-top:14px">'+p.sk.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join('')+'</div>'+
+ '<div class="meta" style="margin-top:14px"><b style="color:var(--ink)">'+esc(p.cl.n)+'</b>'+stars(p.cl.r)+(p.cl.v?'<span class="chip good">Payment verified</span>':'<span class="chip">Payment not verified</span>')+'</div>'+
+ '<hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h4 style="margin-bottom:12px">Place your bid</h4>'+
+ '<form class="stack" data-form="bid" data-id="'+p.id+'" novalidate><div class="grid2"><label class="f">'+(hr?'Your hourly rate (USD)':'Your bid (USD)')+'<input class="in" id="b-amt" type="number" min="1" value="'+(hr?p.avg:p.avg)+'"></label><label class="f">Delivery in (days)<input class="in" id="b-days" type="number" min="1" value="14"></label></div><label class="f">Proposal<textarea class="in" id="b-txt" placeholder="Explain why you are a good fit and how you would approach this."></textarea></label><div class="row"><button class="btn primary" type="submit">Submit bid</button><button class="btn" type="button" data-act="save" data-id="'+p.id+'">'+(state.saved[p.id]?'Saved':'Save project')+'</button><span class="sm muted" id="b-err" role="alert"></span></div></form>');
+}
+function authModal(){
+ openModal('<h3>Welcome to Freelanze</h3><p class="muted sm" style="margin-top:6px">Accounts are simulated here. Nothing is sent anywhere.</p><form class="stack" style="margin-top:18px" data-form="auth" novalidate><label class="f">Full name<input class="in" id="a-name" placeholder="Your name"></label><label class="f">Email<input class="in" id="a-mail" type="email" placeholder="you@example.com"></label><label class="f">Password<input class="in" id="a-pw" type="password" placeholder="At least 8 characters"></label><button class="btn primary lg" type="submit">Continue</button><span class="sm muted" id="a-err" role="alert"></span></form>',true);
+}
+function moneyModal(kind){
+ var dep=kind==='deposit';
+ openModal('<h3>'+(dep?'Deposit funds':'Withdraw funds')+'</h3><p class="muted sm" style="margin-top:6px">Available balance: <b>'+money(state.balance)+'</b></p><form class="stack" style="margin-top:18px" data-form="money" data-k="'+kind+'" novalidate><label class="f">Amount (USD)<input class="in" id="m-amt" type="number" min="1" value="'+(dep?500:200)+'"></label><label class="f">'+(dep?'Pay with':'Send to')+'<select class="in"><option>Visa ending 4242</option><option>Bank account ending 0198</option><option>UPI</option></select></label><button class="btn primary" type="submit">'+(dep?'Deposit':'Withdraw')+'</button><span class="sm muted" id="m-err" role="alert"></span></form>',true);
+}
+
+/* ---------- actions ---------- */
+var A={
+ go:function(t){go(t.dataset.to)},
+ theme:function(){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')},
+ menu:function(){$('#drawer').classList.toggle('open')},
+ notif:function(){var pop=$('#npop');if(pop.hidden){pop.innerHTML='<h4>Notifications</h4>'+state.notes.map(function(n){return '<div class="n'+(n.r?' read':'')+'"><i></i><span>'+esc(n.x)+'</span></div>'}).join('')+'<button class="btn sm" style="margin:8px 10px" data-act="readall">Mark all read</button>';pop.hidden=false}else pop.hidden=true},
+ readall:function(){state.notes.forEach(function(n){n.r=1});paintDot();$('#npop').hidden=true;toast('All notifications marked as read')},
+ auth:function(){if(state.user){state.user=null;$('#authbtn').textContent='Sign in';toast('Signed out');if(current()==='dashboard')renderDash()}else authModal()},
+ close:closeModal,
+ quick:function(t){go('projects');setTimeout(function(){$('#p-q').value=t.dataset.q;state.plist=8;renderProjects()},30)},
+ cat:function(t){go('projects');setTimeout(function(){$('#p-cat').value=t.dataset.c;state.plist=8;renderProjects()},30)},
+ open:function(t,e){if(e.target.closest('.heart'))return;openProject(+t.dataset.id)},
+ save:function(t,e){e.stopPropagation();var id=+t.dataset.id;if(state.saved[id]){delete state.saved[id];toast('Removed from saved')}else{state.saved[id]=1;toast('Project saved')}
+  if(t.classList.contains('heart'))t.classList.toggle('on',!!state.saved[id]);else t.textContent=state.saved[id]?'Saved':'Save project';
+  if(current()==='projects'&&$('#p-saved').checked)renderProjects()},
+ resetp:function(){$('#p-q').value='';$('#p-cat').value='';$('#p-type').value='';$('#p-min').value=0;$('#p-sort').value='new';$('#p-saved').checked=false;state.plist=8;renderProjects()},
+ morep:function(){state.plist+=8;renderProjects()},
+ hire:function(t){var f=FL.filter(function(x){return x.id===+t.dataset.id})[0];
+  openModal('<h3>Invite '+esc(f.n)+'</h3><p class="muted sm" style="margin-top:6px">'+esc(f.t)+'</p><form class="stack" style="margin-top:16px" data-form="hire" data-id="'+f.id+'" novalidate><label class="f">Project<select class="in" id="h-p"><option>Landing page copy for a yoga studio</option>'+PROJECTS.slice(0,3).map(function(p){return '<option>'+esc(p.t)+'</option>'}).join('')+'</select></label><label class="f">Message<textarea class="in" id="h-m" placeholder="Say hello and share what you need."></textarea></label><button class="btn primary" type="submit">Send invitation</button></form>',true)},
+ chatfl:function(t){var f=FL.filter(function(x){return x.id===+t.dataset.id})[0];ensureThread(f);go('messages')},
+ enter:function(t){var c=CONTESTS.filter(function(x){return x.id===+t.dataset.id})[0];
+  openModal('<h3>Enter: '+esc(c.t)+'</h3><p class="muted sm" style="margin-top:6px">Prize '+money(c.prize)+' · '+c.days+' days left</p><form class="stack" style="margin-top:16px" data-form="enter" data-id="'+c.id+'" novalidate><label class="f">Entry title<input class="in" id="e-t" placeholder="Name your entry"></label><label class="f">Upload your file<input class="in" id="e-f" type="file"></label><label class="f">Notes for the client<textarea class="in" id="e-n" placeholder="Explain your idea in a sentence or two."></textarea></label><button class="btn primary" type="submit"><span>'+ic('upload')+'</span>Submit entry</button><span class="sm muted" id="e-err" role="alert"></span></form>',true)},
+ launchc:function(){toast('Contest creation opens here in the full product');},
+ ctab:function(t){state.ctab=t.dataset.t;renderContests()},
+ ptype:function(t){state.ptype=t.dataset.v;$$('#n-seg button').forEach(function(b){b.setAttribute('aria-pressed',b===t)});$('#n-min').value=state.ptype==='hourly'?15:300;$('#n-max').value=state.ptype==='hourly'?30:800;renderPostPrev()},
+ rmtag:function(t){state.tags.splice(+t.dataset.i,1);renderPostPrev()},
+ deposit:function(){moneyModal('deposit')},withdraw:function(){moneyModal('withdraw')},
+ fund:function(t){var m=state.contracts[+t.dataset.c].ms[+t.dataset.m];if(state.balance<m.a){toast('Not enough balance. Deposit funds first.');return}state.balance-=m.a;state.escrow+=m.a;m.s='funded';renderDash();toast(money(m.a)+' moved to escrow')},
+ release:function(t){var m=state.contracts[+t.dataset.c].ms[+t.dataset.m];state.escrow=Math.max(0,state.escrow-m.a);m.s='released';renderDash();toast(money(m.a)+' released to the freelancer')},
+ submitms:function(t){var m=state.contracts[+t.dataset.c].ms[+t.dataset.m];m.s='review';renderDash();toast('Milestone submitted for review')},
+ thread:function(t){state.cur=+t.dataset.id;renderChat()},
+ bill:function(t){state.billing=t.dataset.v;renderPricing()},
+ plan:function(t){toast(t.dataset.n==='Free'?'You are on the Free plan':'Upgrade to '+t.dataset.n+' is simulated in this prototype')},
+ toast:function(t){toast(t.dataset.m)}
+};
+document.addEventListener('click',function(e){
+ var pop=$('#npop');if(!pop.hidden&&!e.target.closest('.relpos'))pop.hidden=true;
+ var t=e.target.closest('[data-act]');if(!t)return;var h=A[t.dataset.act];if(h)h(t,e);
+});
+function ensureThread(f){var t=state.threads.filter(function(x){return x.n===f.n})[0];if(!t){t={id:state.threads.length+10,n:f.n,sub:f.t,on:f.on,m:[]};state.threads.unshift(t)}state.cur=t.id;return t}
+function paintDot(){var n=state.notes.filter(function(x){return !x.r}).length,d=$('#ndot');d.textContent=n;d.hidden=!n}
+
+var FORMS={
+ heroSearch:function(){go('projects');var q=$('#hero-q').value;setTimeout(function(){$('#p-q').value=q;state.plist=8;renderProjects()},30)},
+ post:function(){
+  var t=$('#n-title').value.trim(),d=$('#n-desc').value.trim(),mn=+$('#n-min').value,mx=+$('#n-max').value,er=$('#n-err');
+  if(t.length<10){er.textContent='Add a title of at least 10 characters.';return}
+  if(d.length<30){er.textContent='Describe the work in at least 30 characters.';return}
+  if(!(mn>0&&mx>=mn)){er.textContent='Maximum must be at least the minimum budget.';return}
+  er.textContent='';
+  var p={id:PROJECTS.length+1,t:t,d:d,c:$('#n-cat').value,ty:state.ptype,min:mn,max:mx,sk:state.tags.length?state.tags.slice():['General'],bids:0,avg:0,ago:'Just now',cl:{n:state.user||'You',co:'India',v:1,r:5}};
+  PROJECTS.unshift(p);state.mine.unshift({t:t,b:state.ptype==='hourly'?'$'+mn+' - $'+mx+'/hr':money(mn)+' - '+money(mx),bids:0,st:'Open'});
+  $('#postform').reset();state.tags=['Design'];state.ptype='fixed';$$('#n-seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v==='fixed')});
+  toast('Project posted. Bids will appear soon.');go('projects');
+ },
+ bid:function(f){var p=PROJECTS.filter(function(x){return x.id===+f.dataset.id})[0],a=+$('#b-amt').value,dd=+$('#b-days').value,tx=$('#b-txt').value.trim(),er=$('#b-err');
+  if(!(a>0)){er.textContent='Enter an amount above zero.';return}if(!(dd>0)){er.textContent='Enter the number of days.';return}if(tx.length<20){er.textContent='Write a proposal of at least 20 characters.';return}
+  p.bids++;state.bids.unshift({pid:p.id,amt:a,days:dd,st:'Pending'});closeModal();toast('Bid submitted on "'+p.t.slice(0,32)+(p.t.length>32?'...':'')+'"');
+  if(current()==='projects')renderProjects();else if(current()==='home')renderHome();
+ },
+ auth:function(){var n=$('#a-name').value.trim(),m=$('#a-mail').value.trim(),pw=$('#a-pw').value,er=$('#a-err');
+  if(!n){er.textContent='Enter your name.';return}if(!/^\S+@\S+\.\S+$/.test(m)){er.textContent='Enter a valid email address.';return}if(pw.length<8){er.textContent='Use a password of at least 8 characters.';return}
+  state.user=n;$('#authbtn').textContent=n.split(' ')[0];closeModal();toast('Signed in as '+n);if(current()==='dashboard')renderDash()},
+ money:function(f){var a=+$('#m-amt').value,er=$('#m-err'),dep=f.dataset.k==='deposit';
+  if(!(a>0)){er.textContent='Enter an amount above zero.';return}if(!dep&&a>state.balance){er.textContent='That is more than your balance.';return}
+  state.balance+=dep?a:-a;closeModal();renderDash();toast((dep?'Deposited ':'Withdrew ')+money(a))},
+ hire:function(f){var fl=FL.filter(function(x){return x.id===+f.dataset.id})[0],msg=$('#h-m').value.trim()||'Hi, I would like to invite you to my project.',pr=$('#h-p').value,t=ensureThread(fl);
+  t.sub=pr;t.m.push({me:1,x:msg,t:'Now'});closeModal();toast('Invitation sent to '+fl.n);
+  setTimeout(function(){t.m.push({me:0,x:'Thanks for the invite. I will review the details and reply shortly.',t:'Now'});if(current()==='messages')renderChat()},1500)},
+ enter:function(f){var c=CONTESTS.filter(function(x){return x.id===+f.dataset.id})[0],t=$('#e-t').value.trim(),er=$('#e-err');
+  if(!t){er.textContent='Give your entry a title.';return}if(!$('#e-f').files.length){er.textContent='Attach a file to enter.';return}
+  c.en++;closeModal();renderContests();toast('Entry submitted. Good luck!')},
+ send:function(){var v=$('#msgin').value.trim();if(!v)return;var c=state.threads.filter(function(x){return x.id===state.cur})[0];c.m.push({me:1,x:v,t:'Now'});$('#msgin').value='';renderChat();
+  setTimeout(function(){c.m.push({me:0,x:'Got it, thanks. I will get back to you in a bit.',t:'Now'});if(current()==='messages'&&state.cur===c.id)renderChat()},1300)}
+};
+document.addEventListener('submit',function(e){e.preventDefault();var f=e.target,k=f.dataset.form;if(k&&FORMS[k])FORMS[k](f)});
+document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.filter;if(k==='projects'){state.plist=8;renderProjects()}else if(k==='fl')renderFl();
+ if(e.target.closest&&e.target.closest('#postform'))renderPostPrev()});
+document.addEventListener('change',function(e){var k=e.target.dataset&&e.target.dataset.filter;if(k==='projects'){state.plist=8;renderProjects()}else if(k==='fl')renderFl();if(e.target.closest&&e.target.closest('#postform'))renderPostPrev()});
+$('#n-tagin').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===','){e.preventDefault();var v=this.value.trim().replace(/,$/,'');if(v&&state.tags.indexOf(v)<0&&state.tags.length<8){state.tags.push(v);this.value='';renderPostPrev();$('#n-tagin').focus()}}});
+
+/* ---------- theme ---------- */
+function setTheme(t){
+ document.documentElement.setAttribute('data-theme',t);
+ try{localStorage.setItem('freelanze-theme',t)}catch(e){}
+ $('#themebtn').innerHTML=ic(t==='dark'?'sun':'moon');
+ $('#themebtn').setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');
+}
+function initTheme(){
+ var t=null;try{t=localStorage.getItem('freelanze-theme')}catch(e){}
+ if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+ setTheme(t);
+}
+
+/* ---------- boot ---------- */
+$('#bell').innerHTML=ic('bell');$('#menubtn').innerHTML=ic('menu');$('#shieldi').innerHTML=ic('shield');
+hydrateIcons();initTheme();paintDot();show();
+})();
+</script>
