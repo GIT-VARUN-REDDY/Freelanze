@@ -798,6 +798,7 @@ main {
 .workspace {
   position: relative;
   height: 465px;
+  margin-top: -28px;
   background: transparent;
   overflow: visible;
   font-family: Inter, Arial, sans-serif;
@@ -869,6 +870,7 @@ main {
 @keyframes ws-area-pulse { 0%, 100% { opacity: .35; } 50% { opacity: .95; } }
 @keyframes ws-check-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 @keyframes ws-bar-loop { 0% { transform: scaleX(.15); opacity: .7; } 45%, 85% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(.15); opacity: .7; } }
+@media (max-width: 900px) { .workspace { margin-top: 0; } }
 @media (max-width: 550px) { .workspace { height: 370px; } }
 @media (prefers-reduced-motion: reduce) {
   .workspace .glass, .workspace .machine { animation: none; }
