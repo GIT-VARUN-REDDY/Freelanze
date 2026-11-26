@@ -712,7 +712,7 @@ main {
 
 /* Hero */
 .hero {
-  padding: 40px 0 48px;
+  padding: 52px 0 64px;
 }
 
 .hero .wrap {
@@ -2450,6 +2450,17 @@ select.in option {
   outline: none;
   padding: 0 10px;
   border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.bar .iconbtn,
+.bar #authslot,
+.bar #authslot .btn,
+.nav a.nav-a {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .curr-sel:hover,
 .curr-sel:focus,
