@@ -712,7 +712,10 @@ main {
 
 /* Hero */
 .hero {
-  padding: 52px 0 64px;
+  padding: 84px 0 104px;
+}
+.hero .hero-stagger {
+  padding-top: 14px;
 }
 
 .hero .wrap {
